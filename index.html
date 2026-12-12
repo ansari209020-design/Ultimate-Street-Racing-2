@@ -33,9 +33,22 @@ canvas{display:block}
 #overlay.hidden{display:none}
 #hint{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);font-size:11px;color:#fffbd;white-space:nowrap;text-shadow:0 1px 4px #000;pointer-events:none}
 @media(max-width:430px){.controlGroup{gap:4px}.control{width:43px;height:50px;font-size:18px}#controls{padding:0 8px}}
+
+#rotateNotice{display:none;position:fixed;inset:0;z-index:9999;background:#07111eee;color:#fff;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:28px;font-weight:bold}
+#rotateNotice .phoneIcon{font-size:64px;margin-bottom:18px;display:block;animation:turnPhone 1.8s ease-in-out infinite}
+#rotateNotice p{font-size:18px;line-height:1.5;max-width:300px}
+@keyframes turnPhone{0%,20%{transform:rotate(0)}70%,100%{transform:rotate(90deg)}}
+@media screen and (orientation:portrait) and (max-width:900px){body.game-running #rotateNotice{display:flex}}
+@media screen and (orientation:landscape) and (max-width:900px){
+#controls{bottom:8px;padding:0 12px}.control{width:clamp(42px,8vw,60px);height:clamp(44px,10vh,58px)}
+#topButtons{top:72px;right:10px;gap:5px}.smallButton{padding:7px;font-size:11px}
+#hud{top:8px;left:8px;right:8px}#speed{font-size:23px}#hint{bottom:72px;font-size:10px}
+}
+
 </style>
 </head>
 <body>
+<div id="rotateNotice"><span class="phoneIcon">📱</span><p>Please rotate your phone sideways to play Ultimate Street Racing in landscape mode.</p></div>
 <div id="hud">
  <div class="panel"><div id="speed">0</div><div id="speedUnit">KM/H</div></div>
  <div class="panel"><div>SCORE</div><div id="score">00000</div></div>
@@ -482,7 +495,13 @@ document.getElementById("cameraButton").addEventListener("click",()=>{
 document.getElementById("pauseButton").addEventListener("click",()=>{
  if(!running&&!paused)return;paused=!paused;document.getElementById("pauseButton").textContent=paused?"RESUME":"PAUSE";
 });
+async function requestLandscapeMode(){
+ try{if(document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen();}catch(e){}
+ try{if(screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape");}catch(e){}
+}
 document.getElementById("start").addEventListener("click",()=>{
+ requestLandscapeMode();
+ document.body.classList.add("game-running");
  traffic.forEach(c=>scene.remove(c));traffic.length=0;
  player.position.set(0,0,35);player.rotation.set(0,0,0);
  speed=0;score=0;nitroFuel=100;spawnTimer=0;elapsed=0;
@@ -518,7 +537,7 @@ function updateCamera(){
 function checkCollision(){
  for(const c of traffic){
   if(player.position.distanceTo(c.position)<3.1){
-   running=false;overlay.classList.remove("hidden");
+   running=false;document.body.classList.remove("game-running");overlay.classList.remove("hidden");
    document.getElementById("title").textContent="RACE OVER!";
    document.getElementById("description").textContent="Final score: "+Math.floor(score)+" • Avoid traffic and try again.";
    document.getElementById("start").textContent="RESTART RACE";
