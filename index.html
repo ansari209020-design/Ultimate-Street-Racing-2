@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Ultimate Street Racing 3D - Supra Edition</title>
+<title>Ultimate Street Racing 3D - Badiana Edition</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{overflow:hidden;background:#8fb5d0;font-family:Arial,sans-serif;color:#fff;touch-action:none;user-select:none}
@@ -31,7 +31,7 @@ canvas{display:block}
 #overlay p{max-width:390px;line-height:1.65;color:#ddd;margin-bottom:20px}
 #start{background:#f34d2c;border:0;border-radius:10px;color:white;padding:15px 40px;font-size:18px;font-weight:bold}
 #overlay.hidden{display:none}
-#hint{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);font-size:11px;color:#fffbd;white-space:nowrap;text-shadow:0 1px 4px #000;pointer-events:none}
+#missionButton{background:#176b45df}#missionOverlay{display:none;position:fixed;inset:0;z-index:12001;background:#020812ef;align-items:center;justify-content:center;padding:14px}#missionOverlay.open{display:flex}#missionPanel{width:min(430px,96vw);background:#111e2b;border:1px solid #ffffff55;border-radius:16px;padding:18px;box-shadow:0 12px 40px #000b}#missionPanel h2{color:#65e6a2;margin-bottom:8px}#missionPanel p{font-size:12px;color:#c8d3dc;line-height:1.5;margin:8px 0 14px}#missionPanel select{width:100%;padding:11px;border-radius:8px;background:#26394b;color:#fff;border:1px solid #ffffff55}#missionPanel .missionActions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}#garageButton{background:#8b4b16df} .garageOverlay{display:none;position:fixed;inset:0;z-index:12000;background:#020812eF;align-items:center;justify-content:center;padding:14px}.garageOverlay.open{display:flex}.garagePanel{width:min(480px,96vw);max-height:92vh;overflow:auto;background:#111e2b;border:1px solid #ffffff55;border-radius:16px;padding:18px;box-shadow:0 12px 40px #000b}.garagePanel h2{color:#ff704c;margin-bottom:5px}.garagePanel p{font-size:12px;color:#c8d3dc;margin-bottom:14px}.garageRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff20;font-size:13px}.garageRow input[type=color]{width:58px;height:38px;border:0;background:transparent}.garageActions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px;flex-wrap:wrap}.garageSwatches{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff99;padding:0}.garageSelect{background:#26394b;color:#fff;border:1px solid #ffffff55;border-radius:7px;padding:8px}#hint{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);font-size:11px;color:#fffbd;white-space:nowrap;text-shadow:0 1px 4px #000;pointer-events:none}
 @media(max-width:430px){.controlGroup{gap:4px}.control{width:43px;height:50px;font-size:18px}#controls{padding:0 8px}}
 
 #rotateNotice{display:none;position:fixed;inset:0;z-index:9999;background:#07111eee;color:#fff;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:28px;font-weight:bold}
@@ -41,10 +41,50 @@ canvas{display:block}
 @media screen and (orientation:portrait) and (max-width:900px){body.game-running #rotateNotice{display:flex}}
 @media screen and (orientation:landscape) and (max-width:900px){
 #controls{bottom:8px;padding:0 12px}.control{width:clamp(42px,8vw,60px);height:clamp(44px,10vh,58px)}
-#topButtons{top:72px;right:10px;gap:5px}.smallButton{padding:7px;font-size:11px}
+#topButtons{top:72px;right:10px;gap:5px}.smallButton{padding:7px;font-size:10px}
 #hud{top:8px;left:8px;right:8px}#speed{font-size:23px}#hint{bottom:72px;font-size:10px}
 }
 
+
+#routeHud{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:5;
+ background:#101820dc;border:1px solid #ff514a99;border-radius:9px;padding:7px 12px;
+ font-size:11px;font-weight:bold;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.mapOverlay{display:none;position:fixed;inset:0;z-index:10000;background:#020812eF;
+ align-items:center;justify-content:center;padding:12px}
+.mapOverlay.open{display:flex}
+.mapPanel{width:min(760px,96vw);max-height:94vh;overflow:auto;background:#101b28;
+ border:1px solid #ffffff55;border-radius:15px;padding:13px;box-shadow:0 10px 40px #000b}
+.mapHeader{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.mapHeader strong{font-size:17px;color:#ff694d}
+.mapSub{font-size:10px;color:#b9c6d2;margin-top:4px}
+#regionMap{display:block;width:100%;height:auto;max-height:48vh;object-fit:contain;
+ background:#dce6d1;border-radius:9px;border:1px solid #ffffff30;touch-action:manipulation}
+.mapZoomBar{display:flex;justify-content:flex-end;align-items:center;gap:7px;margin:6px 0}
+.mapZoomBar span{font-size:10px;color:#c7d3dd;margin-right:auto}
+.destinationButtons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.destinationButton{background:#26394b;color:#fff;border:1px solid #ffffff40;border-radius:8px;
+ padding:9px 6px;font-size:12px;font-weight:bold;min-height:42px}
+.destinationButton:active{background:#b63832}
+.mapFooter{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;
+ font-size:11px;color:#dce5ed}
+.mapOverlay.quick #regionMap{display:none}
+.mapOverlay.quick .mapSub{display:none}
+@media(max-width:560px){
+ .destinationButtons{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mapPanel{padding:9px}.mapHeader strong{font-size:14px}
+ #routeHud{top:54px;font-size:9px;max-width:58vw}
+}
+@media screen and (orientation:landscape) and (max-width:900px){
+ #routeHud{top:45px;left:45%;font-size:9px;padding:5px 8px}
+ #topButtons{top:72px}
+}
+
+
+#weatherButton{background:#17618adf}
+#weatherOverlay{display:none;position:fixed;inset:0;z-index:12002;background:#020812ef;align-items:center;justify-content:center;padding:14px}
+#weatherOverlay.open{display:flex}#weatherPanel{width:min(420px,96vw);background:#111e2b;border:1px solid #ffffff55;border-radius:16px;padding:18px;box-shadow:0 12px 40px #000b}
+#weatherPanel h2{color:#79cfff;margin-bottom:7px}#weatherPanel p{font-size:12px;color:#c8d3dc;line-height:1.5;margin:8px 0 14px}
+.weatherChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.weatherChoice{padding:13px 8px;border-radius:10px;border:1px solid #ffffff55;background:#24394b;color:white;font-weight:bold}
 </style>
 </head>
 <body>
@@ -54,10 +94,48 @@ canvas{display:block}
  <div class="panel"><div>SCORE</div><div id="score">00000</div></div>
 </div>
 <div id="topButtons">
+ <button class="smallButton" id="missionButton">MISSIONS</button>\n <button class="smallButton" id="weatherButton">WEATHER: CLEAR</button>
+ <button class="smallButton" id="garageButton">GARAGE</button>
+  <button class="smallButton" id="mapButton">MAP</button>
+ <button class="smallButton" id="waypointButton">WAYPOINT</button>
  <button class="smallButton" id="cameraButton">CAMERA: 3RD</button>
  <button class="smallButton" id="pauseButton">PAUSE</button>
+ <button class="smallButton" id="policeButton">POLICE: OFF</button>
+ <button class="smallButton" id="timeButton">TIME: AUTO</button>
 </div>
-<div id="hint">Turn at intersections • Watch traffic lights • Watch for pedestrians</div>
+<div id="routeHud" class="panel">NO WAYPOINT SET</div>
+<div id="mapOverlay" class="mapOverlay">
+ <div class="mapPanel">
+  <div class="mapHeader">
+   <div><strong id="mapHeading">BADIANA REGION MAP</strong><div class="mapSub">Game-inspired local road map • Not live navigation</div></div>
+   <button class="smallButton" id="closeMapButton">CLOSE ✕</button>
+  </div>
+  <div class="mapZoomBar">
+   <span id="mapZoomLabel">MAP ZOOM</span>
+   <button class="smallButton" id="zoomOutButton" aria-label="Zoom out">−</button>
+   <button class="smallButton" id="zoomInButton" aria-label="Zoom in">+</button>
+  </div>
+  <canvas id="regionMap" width="640" height="420"></canvas>
+  <div id="destinationButtons" class="destinationButtons"></div>
+  <div class="mapFooter">
+   <span id="routeStatus">Choose a destination to set a waypoint.</span>
+   <button class="smallButton" id="clearWaypointButton">CLEAR ROUTE</button>
+  </div>
+ </div>
+</div>
+<div id="missionOverlay"><div id="missionPanel"><h2>RACING MISSIONS</h2><p>Choose a destination and race there before the timer runs out. Complete missions to earn bonus points. Your route will appear in red on the map.</p><select id="missionDestination" aria-label="Mission destination"></select><p id="missionInfo">Village Sprint • Reach the selected location.</p><div class="missionActions"><button class="smallButton" id="missionClose">CLOSE</button><button class="smallButton" id="missionStart" style="background:#176b45">START MISSION</button></div></div></div>
+<div id="weatherOverlay"><div id="weatherPanel"><h2>WEATHER CONDITIONS</h2><p>Choose the driving conditions. Rain makes the roads look wet, while fog reduces visibility. Storms add rain and occasional lightning.</p><div class="weatherChoices"><button class="weatherChoice" data-weather="clear">☀️ CLEAR</button><button class="weatherChoice" data-weather="rain">🌧️ RAIN</button><button class="weatherChoice" data-weather="fog">🌫️ FOG</button><button class="weatherChoice" data-weather="storm">⛈️ THUNDERSTORM</button></div><div class="missionActions"><button class="smallButton" id="weatherClose">CLOSE</button></div></div></div>\n<div id="garageOverlay" class="garageOverlay">
+ <div class="garagePanel">
+  <h2>SUPRA CUSTOM GARAGE</h2><p>Customize your car. Changes apply immediately and stay selected during this session.</p>
+  <div class="garageRow"><label for="garagePaint">BODY PAINT</label><input id="garagePaint" type="color" value="#c20b2d"></div>
+  <div class="garageSwatches" id="paintSwatches"></div>
+  <div class="garageRow"><label for="garageRim">RIM COLOUR</label><input id="garageRim" type="color" value="#c4cbd0"></div>
+  <div class="garageSwatches" id="rimSwatches"></div>
+  <div class="garageRow"><label for="garageSpoiler">REAR SPOILER</label><select class="garageSelect" id="garageSpoiler"><option value="on">Installed</option><option value="off">Removed</option></select></div>
+  <div class="garageRow"><label for="garageKit">SPORT BODY KIT</label><select class="garageSelect" id="garageKit"><option value="on">Installed</option><option value="off">Standard</option></select></div>
+  <div class="garageActions"><button class="smallButton" id="garageClose">CLOSE</button></div>
+ </div>
+</div>
 <div id="controls">
  <div class="controlGroup">
   <button class="control" id="left">◀</button>
@@ -70,9 +148,15 @@ canvas{display:block}
   <button class="control" id="gas">▲</button>
  </div>
 </div>
+<div id="hint">BADIANA • WAYPOINT: RED ROUTE • Drift HB • Nitro N</div>
 <div id="overlay">
- <h1 id="title">SUPRA STREET RACING</h1>
- <p id="description">Drive a cherry-red Supra through a detailed city. Hold HB while steering to drift, and hold N for nitro flames and a speed boost.<br><br>Balanced graphics are tuned for smoother Chromebook performance.<br><br>Press START RACE to drive.</p>
+ <h1 id="title">BADIANA STREET RACING</h1>
+ <p id="description">Drive around a game-inspired Badiana region in Sialkot. Visit nearby villages, choose a waypoint and follow the red road route. Customize your Supra and explore the local countryside.<br><br>Balanced graphics are tuned for Android and Chromebook.<br><br>Press START RACE to drive.</p>
+ <div id="garage" class="panel" style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;max-width:440px">
+  <label for="paintPicker">SUPRA PAINT</label><input id="paintPicker" type="color" value="#c20b2d" style="width:44px;height:34px;border:0;background:transparent">
+  <label for="rimPicker">RIMS</label><input id="rimPicker" type="color" value="#c4cbd0" style="width:44px;height:34px;border:0;background:transparent">
+  <button class="smallButton" id="spoilerButton">SPOILER: ON</button>
+ </div>
  <button id="start">START RACE</button>
 </div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
@@ -84,23 +168,23 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9fc7e2);
 scene.fog = new THREE.Fog(0x9fc7e2, 220, 680);
 const camera = new THREE.PerspectiveCamera(66, innerWidth/innerHeight, 0.1, 900);
-const renderer = new THREE.WebGLRenderer({antialias:false,powerPreference:"high-performance"});
+const renderer = new THREE.WebGLRenderer({antialias:devicePixelRatio<1.5,powerPreference:"high-performance"});
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.0));
-renderer.shadowMap.enabled = false;
-renderer.shadowMap.type = THREE.BasicShadowMap;
-renderer.shadowMap.autoUpdate = false;
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = true;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
 document.body.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xe8f4ff,0x46513e,1.65));
+const hemi=new THREE.HemisphereLight(0xe8f4ff,0x46513e,1.65);scene.add(hemi);
 scene.add(new THREE.AmbientLight(0xffffff,0.38));
 const sun = new THREE.DirectionalLight(0xfff1dc,2.6);
 sun.position.set(-90,150,80);
-sun.castShadow = false;
-sun.shadow.mapSize.set(1536,1536);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024,1024);
 sun.shadow.bias=-0.00018;
 sun.shadow.normalBias=0.025;
 sun.shadow.radius=3;
@@ -109,6 +193,23 @@ sun.shadow.camera.top=180; sun.shadow.camera.bottom=-180;
 scene.add(sun);
 const fillLight=new THREE.DirectionalLight(0xb9d9ff,0.65);
 fillLight.position.set(90,55,-100);scene.add(fillLight);
+let timeMode="auto",dayClock=0.40;
+const nightLights=[];
+function setWorldTime(t){
+ const a=(t%1)*Math.PI*2-Math.PI/2;
+ const daylight=THREE.MathUtils.clamp((Math.sin(a)+.12)/.78,0,1);
+ const night=1-daylight;
+ const skyDay=new THREE.Color(0x9fc7e2),skyNight=new THREE.Color(0x081426);
+ scene.background.copy(skyNight).lerp(skyDay,daylight);
+ scene.fog.color.copy(scene.background);
+ sun.intensity=.12+2.55*daylight;
+ sun.position.set(Math.cos(a)*130,Math.max(8,Math.sin(a)*170),75);
+ fillLight.intensity=.12+.62*daylight;
+ hemi.intensity=.38+1.25*daylight;
+ windowMat.emissiveIntensity=.12+1.15*night;
+ nightLights.forEach(l=>{l.visible=night>.12;l.intensity=night*1.7;});
+}
+
 
 // Small procedural surface textures keep the game self-contained (no extra downloads).
 function makeNoiseTexture(base, speckle, size=256, density=1800){
@@ -118,9 +219,9 @@ function makeNoiseTexture(base, speckle, size=256, density=1800){
  if(speckle){ctx.strokeStyle=speckle;ctx.globalAlpha=.10;for(let y=0;y<size;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(size,y+Math.random()*4);ctx.stroke();}ctx.globalAlpha=1;}
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t;
 }
-const asphaltTexture=makeNoiseTexture("#34383b","#9b9b91",256,1500);asphaltTexture.repeat.set(5,42);
-const sidewalkTexture=makeNoiseTexture("#a7a9a8","#e1e1dc",256,450);sidewalkTexture.repeat.set(2,32);
-const grassTexture=makeNoiseTexture("#627b4d","#a1b47b",256,1100);grassTexture.repeat.set(30,30);
+const asphaltTexture=makeNoiseTexture("#34383b","#9b9b91",256,3200);asphaltTexture.repeat.set(5,42);
+const sidewalkTexture=makeNoiseTexture("#a7a9a8","#e1e1dc",256,900);sidewalkTexture.repeat.set(2,32);
+const grassTexture=makeNoiseTexture("#627b4d","#a1b47b",256,2400);grassTexture.repeat.set(30,30);
 
 const mat = {
  road:new THREE.MeshStandardMaterial({color:0xffffff,map:asphaltTexture,roughness:0.92}),
@@ -136,20 +237,70 @@ const mat = {
  pants:new THREE.MeshStandardMaterial({color:0x29384c})
 };
 
+// ---------- Dynamic weather system ----------
+let weatherMode="clear",weatherClock=0,stormFlash=0;
+const rainCount=520;
+const rainPositions=new Float32Array(rainCount*6);
+for(let i=0;i<rainCount;i++){
+ const k=i*6,x=(Math.random()-.5)*68,z=(Math.random()-.5)*68,y=Math.random()*30+2;
+ rainPositions[k]=x;rainPositions[k+1]=y;rainPositions[k+2]=z;
+ rainPositions[k+3]=x-.12;rainPositions[k+4]=y-.85;rainPositions[k+5]=z;
+}
+const rainGeometry=new THREE.BufferGeometry();
+rainGeometry.setAttribute("position",new THREE.BufferAttribute(rainPositions,3));
+const rainMaterial=new THREE.LineBasicMaterial({color:0xb9dff5,transparent:true,opacity:.62});
+const rainMesh=new THREE.LineSegments(rainGeometry,rainMaterial);rainMesh.visible=false;rainMesh.frustumCulled=false;scene.add(rainMesh);
+const baseFogNear=220,baseFogFar=680,baseRoadRoughness=mat.road.roughness,baseRoadMetalness=mat.road.metalness;
+function setWeather(mode){
+ weatherMode=mode;rainMesh.visible=(mode==="rain"||mode==="storm");
+ mat.road.roughness=(mode==="rain"||mode==="storm")?.28:baseRoadRoughness;
+ mat.road.metalness=(mode==="rain"||mode==="storm")?.16:baseRoadMetalness;
+ if(mode==="fog"){scene.fog.near=35;scene.fog.far=270;}
+ else if(mode==="storm"){scene.fog.near=100;scene.fog.far=430;}
+ else{scene.fog.near=baseFogNear;scene.fog.far=baseFogFar;}
+ if(mode==="fog")scene.fog.color.set(0x9aa8b2);
+ else if(mode==="storm")scene.fog.color.set(0x536575);
+ else scene.fog.color.copy(scene.background);
+ document.getElementById("weatherButton").textContent="WEATHER: "+mode.toUpperCase();
+}
+function updateWeather(dt){
+ weatherClock+=dt;
+ if(rainMesh.visible){
+  rainMesh.position.x=player.position.x;rainMesh.position.z=player.position.z;
+  const a=rainGeometry.attributes.position;
+  for(let i=0;i<rainCount;i++){
+   const k=i*6,fall=weatherMode==="storm"?27:19;
+   rainPositions[k+1]-=dt*fall;rainPositions[k+4]-=dt*fall;
+   if(rainPositions[k+1]<-1){
+    const x=(Math.random()-.5)*68,z=(Math.random()-.5)*68,y=25+Math.random()*12;
+    rainPositions[k]=x;rainPositions[k+1]=y;rainPositions[k+2]=z;
+    rainPositions[k+3]=x-.12;rainPositions[k+4]=y-.85;rainPositions[k+5]=z;
+   }
+  }
+  a.needsUpdate=true;
+ }
+ if(weatherMode==="storm"){
+  const cycle=weatherClock%13;
+  stormFlash=(cycle>.12&&cycle<.20)?.2:Math.max(0,stormFlash-dt);
+  if(stormFlash>0){sun.intensity=3.8;fillLight.intensity=2.2;}
+  else{sun.intensity=.35;fillLight.intensity=.16;}
+ }
+}
+
 function box(w,h,d,material,x,y,z,parent=scene){
  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
- m.position.set(x,y,z); parent.add(m); return m;
+ m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; parent.add(m); return m;
 }
 function flatRoad(w,d,x,z){
  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat.road);
- m.rotation.x=-Math.PI/2; m.position.set(x,.005,z); scene.add(m); return m;
+ m.rotation.x=-Math.PI/2; m.position.set(x,.005,z); m.receiveShadow=true; scene.add(m); return m;
 }
 
 // ---------- A true fixed city grid ----------
 const roadCenters=[-180,-90,0,90,180];
 const roadWidth=22;
-const cityLimit=235;
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),mat.grass);
+const cityLimit=900;
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1900,1900),mat.grass);
 ground.rotation.x=-Math.PI/2; ground.position.y=-.18; ground.receiveShadow=true; scene.add(ground);
 
 // Long north-south roads and east-west roads intersect at 25 junctions.
@@ -193,21 +344,21 @@ const windowMat=new THREE.MeshStandardMaterial({color:0x9cc9df,metalness:.35,rou
 const buildingGroups=[];
 function makeBuilding(x,z){
  const g=new THREE.Group();
- const w=13+Math.random()*13, d=13+Math.random()*13, h=12+Math.random()*34;
+ const w=10+Math.random()*5, d=10+Math.random()*5, h=4.8+Math.random()*3.2;
  const color=buildingPalette[Math.floor(Math.random()*buildingPalette.length)];
  const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.78}));
- body.position.y=h/2; body.castShadow=false; body.receiveShadow=false; g.add(body);
+ body.position.y=h/2; body.castShadow=true; body.receiveShadow=true; g.add(body);
  // Roof parapet and horizontal facade bands add depth to the city skyline.
- const roof=new THREE.Mesh(new THREE.BoxGeometry(w+.55,.32,d+.55),new THREE.MeshStandardMaterial({color:0x414a50,roughness:.85}));roof.position.y=h+.16;roof.castShadow=false;g.add(roof);
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(w+.55,.32,d+.55),new THREE.MeshStandardMaterial({color:0x414a50,roughness:.85}));roof.position.y=h+.16;roof.castShadow=true;g.add(roof);
  const bandMat=new THREE.MeshStandardMaterial({color:0xd0d2cf,roughness:.72});
- for(let by=5.5;by<h;by+=9.5){const band=new THREE.Mesh(new THREE.BoxGeometry(w+.08,.10,.09),bandMat);band.position.set(0,by,d/2+.08);g.add(band);}
+ for(let by=4.2;by<h;by+=6.6){const band=new THREE.Mesh(new THREE.BoxGeometry(w+.08,.10,.09),bandMat);band.position.set(0,by,d/2+.08);g.add(band);}
  // Windows on front and side faces.
- for(let y=3.0;y<h-1;y+=6.0){
-  for(let xx=-w/2+1.8;xx<w/2-1;xx+=5.2){
+ for(let y=2.2;y<h-1;y+=3.0){
+  for(let xx=-w/2+2;xx<w/2-1;xx+=4.2){
    const win=new THREE.Mesh(new THREE.BoxGeometry(1.35,1.55,.07),windowMat);
    win.position.set(xx,y,d/2+.04);g.add(win);
   }
-  for(let zz=-d/2+1.8;zz<d/2-1;zz+=5.2){
+  for(let zz=-d/2+2;zz<d/2-1;zz+=4.2){
    const win=new THREE.Mesh(new THREE.BoxGeometry(.07,1.55,1.35),windowMat);
    win.position.set(w/2+.04,y,zz);g.add(win);
   }
@@ -227,12 +378,71 @@ for(let ix=0;ix<roadCenters.length-1;ix++){
  }
 }
 
-// Trees in planters along sidewalks.
+// ---------- Badiana countryside and village outskirts ----------
+const fieldGreen=new THREE.MeshStandardMaterial({color:0x718c4d,roughness:1});
+const fieldGold=new THREE.MeshStandardMaterial({color:0x9c9950,roughness:1});
+const fieldBrown=new THREE.MeshStandardMaterial({color:0x806b43,roughness:1});
+function fieldPatch(x,z,w,d,material){
+ const p=new THREE.Mesh(new THREE.PlaneGeometry(w,d),material);
+ p.rotation.x=-Math.PI/2;p.position.set(x,-.12,z);scene.add(p);
+}
+// Open agricultural land surrounds the built-up village roads.
+for(const [x,z,w,d,m] of [
+ [-390,-390,180,180,fieldGold],[0,-390,180,180,fieldGreen],[390,-390,180,180,fieldGold],
+ [-390,390,180,180,fieldGreen],[0,390,180,180,fieldGold],[390,390,180,180,fieldGreen],
+ [-390,0,180,180,fieldBrown],[390,0,180,180,fieldBrown]
+]) fieldPatch(x,z,w,d,m);
+// Irrigation channel and a small rural crossing, away from the main driving lanes.
+const canalMat=new THREE.MeshStandardMaterial({color:0x397f9a,roughness:.38,metalness:.08});
+const canal=new THREE.Mesh(new THREE.PlaneGeometry(8,620),canalMat);
+canal.rotation.x=-Math.PI/2;canal.position.set(-255,-.08,0);scene.add(canal);
+for(let z=-300;z<=300;z+=30){
+ const bank=box(1.2,.16,3,mat.curb,-250,.02,z);
+}
+const villageSignMat=new THREE.MeshStandardMaterial({color:0x174b35,roughness:.8});
+function addAreaSign(label,x,z){
+ const sign=box(8,2.4,.22,villageSignMat,x,3,z);
+ const canvas=document.createElement("canvas");canvas.width=512;canvas.height=128;
+ const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.font="bold 48px Arial";ctx.textAlign="center";ctx.fillText(label,256,82);
+ const tex=new THREE.CanvasTexture(canvas);
+ const face=new THREE.Mesh(new THREE.PlaneGeometry(7.7,1.9),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
+ face.position.set(x,3,z-.13);scene.add(face);
+}
+addAreaSign("BADIANA",12,14);
+addAreaSign("SAGA",-168,-166);
+addAreaSign("JASSO RAN",168,-166);
+addAreaSign("BHAGOWAL",12,-166);
+addAreaSign("BAD. KHURD",100,-78);
+addAreaSign("GUNNA KALAN",-78,-166);
+addAreaSign("DAUKAY KALAN",-78,100);
+addAreaSign("REHMATA BAD",100,100);
+addAreaSign("BHOBHANGI",-78,190);
+addAreaSign("PEROCHACK",100,190);
+
+// A finite eastbound highway branches from the Badiana road network and ends at Lahore.
+const highwayMat=new THREE.MeshStandardMaterial({color:0x292e32,roughness:.94});
+const highwayLineMat=new THREE.MeshBasicMaterial({color:0xf5e7b4});
+const highwayStart=185, highwayEnd=850;
+const highway=new THREE.Mesh(new THREE.PlaneGeometry(highwayEnd-highwayStart,36),highwayMat);
+highway.rotation.x=-Math.PI/2;highway.position.set((highwayStart+highwayEnd)/2,.018,0);scene.add(highway);
+for(const z of [-18,18]){
+ const shoulder=box(highwayEnd-highwayStart,.16,.45,mat.curb,(highwayStart+highwayEnd)/2,.10,z);
+}
+for(let x=220;x<highwayEnd-8;x+=22){
+ box(8,.025,.18,highwayLineMat,x,.045,0);
+}
+for(const z of [-20,20]){
+ const rail=box(highwayEnd-highwayStart,.75,.22,mat.pole,(highwayStart+highwayEnd)/2,.42,z);
+}
+addAreaSign("LAHORE  →",790, -29);
+
+// Trees are placed on sidewalk strips between junctions, never in road lanes.
 const treePositions=[];
-for(let c of roadCenters) for(let k=-2;k<=2;k++){
- for(let side of [-1,1]){
-  treePositions.push([c+side*16, k*82+18]);
-  treePositions.push([k*82+18, c+side*16]);
+const blockMidpoints=[-135,-45,45,135];
+for(const c of roadCenters) for(const side of [-1,1]){
+ for(const along of blockMidpoints){
+  treePositions.push([c+side*13,along]);
+  treePositions.push([along,c+side*13]);
  }
 }
 const treeTrunk=new THREE.MeshStandardMaterial({color:0x67452d});
@@ -240,9 +450,27 @@ const treeLeaf=new THREE.MeshStandardMaterial({color:0x2d713d});
 for(const [x,z] of treePositions){
  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,2.2,7),treeTrunk);
  trunk.position.set(x,1.1,z);scene.add(trunk);
- const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.45,0),treeLeaf);
+ const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.45,1),treeLeaf);
  crown.position.set(x,2.9,z);crown.castShadow=true;scene.add(crown);
- // One low-poly crown per tree keeps the sidewalk scene lightweight.
+ const crown2=new THREE.Mesh(new THREE.IcosahedronGeometry(.95,1),treeLeaf);crown2.position.set(x+.55,3.35,z+.12);crown2.castShadow=true;scene.add(crown2);
+}
+
+// Street lamps sit on the sidewalk strips, between junctions.
+const lampGlowMat=new THREE.MeshBasicMaterial({color:0xffe6a1});
+for(const c of roadCenters) for(const side of [-1,1]) for(const along of blockMidpoints){
+ const placements=[[c+side*13,along,side],[along,c+side*13,0]];
+ for(const [x,z,armSide] of placements){
+  const post=new THREE.Mesh(new THREE.CylinderGeometry(.07,.10,5.2,6),mat.pole);
+  post.position.set(x,2.6,z);scene.add(post);
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(.85,.08,.08),mat.pole);
+  arm.position.set(x+(armSide||side)*.35,5.12,z);scene.add(arm);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.16,8,6),lampGlowMat);
+  bulb.position.set(x+(armSide||side)*.68,5.02,z);scene.add(bulb);
+  if(along===45){
+   const light=new THREE.PointLight(0xffd98b,0,17,2);
+   light.position.copy(bulb.position);scene.add(light);nightLights.push(light);
+  }
+ }
 }
 
 // ---------- Cars ----------
@@ -254,6 +482,8 @@ function createCar(color, supraStyle=false){
  const dark=new THREE.MeshStandardMaterial({color:0x10151b,roughness:.62});
  const glass=new THREE.MeshPhysicalMaterial({color:0x142b3d,metalness:.25,roughness:.16,clearcoat:.8});
  const chrome=new THREE.MeshStandardMaterial({color:0xc9d0d5,metalness:.92,roughness:.2});
+  const alloyMat=new THREE.MeshStandardMaterial({color:0xc4cbd0,metalness:.92,roughness:.22});
+  const rimObjects=[];
  const headlamp=new THREE.MeshPhysicalMaterial({color:0xeaf4ff,emissive:0x8aaaca,emissiveIntensity:.35});
  const tailLamp=new THREE.MeshStandardMaterial({color:0xff2020,emissive:0x9b0000,emissiveIntensity:.65});
  const tireMat=mat.tire;
@@ -349,6 +579,11 @@ function createCar(color, supraStyle=false){
   }
  }
  car.userData.wheels=wheels;
+ car.userData.paintMaterial=paint;
+ car.userData.rimMaterials=[];
+ car.traverse(o=>{if(o.isMesh && o.material===chrome)car.userData.rimMaterials.push(o.material);});
+ car.userData.spoilerParts=[];
+ car.traverse(o=>{if(o.isMesh && (o.geometry.type==="BoxGeometry") && o.position.y>1.25 && o.position.z>1.5)car.userData.spoilerParts.push(o);});
  return car;
 }
 const player=createCar(0xc20b2d,true);
@@ -368,7 +603,7 @@ const nitroGlow=new THREE.PointLight(0x168dff,0,8,2);nitroGlow.position.set(0,.6
 // Small reusable smoke pool and lightweight skid-mark meshes.
 const smokeParticles=[];
 for(let i=0;i<28;i++){
- const mesh=new THREE.Mesh(new THREE.SphereGeometry(.22,5,4),new THREE.MeshBasicMaterial({color:0xcbd0d4,transparent:true,opacity:0,depthWrite:false}));
+ const mesh=new THREE.Mesh(new THREE.SphereGeometry(.22,7,6),new THREE.MeshBasicMaterial({color:0xcbd0d4,transparent:true,opacity:0,depthWrite:false}));
  mesh.visible=false;scene.add(mesh);smokeParticles.push({mesh,life:0,maxLife:1});
 }
 let smokeCursor=0,skidTimer=0;
@@ -377,7 +612,7 @@ const skidGeometry=new THREE.BoxGeometry(.17,.018,.8);
 const skidMaterial=new THREE.MeshBasicMaterial({color:0x17191b,transparent:true,opacity:.55,depthWrite:false});
 function addSkidMark(x,z,yaw){
  const mark=new THREE.Mesh(skidGeometry,skidMaterial);mark.position.set(x,.055,z);mark.rotation.y=yaw;scene.add(mark);skidMarks.push(mark);
- if(skidMarks.length>70)scene.remove(skidMarks.shift());
+ if(skidMarks.length>150)scene.remove(skidMarks.shift());
 }
 function emitDriftSmoke(){
  const yaw=player.rotation.y;
@@ -440,7 +675,7 @@ function makePedestrian(x,z,axis,dir){
  pedestrians.push({group:p,axis,dir,phase:Math.random()*6.28,origin:axis==="x"?x:z});
 }
 for(let c of roadCenters) for(let offset of [-15,15]){
- for(let n=0;n<5;n++){
+ for(let n=0;n<9;n++){
   const along=-205+n*51;
   makePedestrian(c+offset,along,"z",n%2?1:-1);
   makePedestrian(along,c+offset,"x",n%2?1:-1);
@@ -453,15 +688,20 @@ const trafficColors=[0x1763bd,0xf2f2f2,0x171717,0xf5a623,0x269a7b,0x9a3345];
 function spawnTraffic(){
  const car=createCar(trafficColors[Math.floor(Math.random()*trafficColors.length)]);
  const vertical=Math.random()<.5;
- const road=roadCenters[Math.floor(Math.random()*roadCenters.length)];
  if(vertical){
+  const road=nearestRoadValue(player.position.x);
   const dir=Math.random()<.5?-1:1;
-  car.position.set(road+(dir>0?5:-5),0,dir>0?cityLimit:-cityLimit);
+  const offset=120+Math.random()*70;
+  const z=THREE.MathUtils.clamp(player.position.z+(Math.random()<.5?-offset:offset),-cityLimit+20,cityLimit-20);
+  car.position.set(road+(dir>0?5:-5),0,z);
   car.rotation.y=dir>0?Math.PI:0;
   car.userData.axis="z";car.userData.dir=dir;
  }else{
+  const road=nearestRoadValue(player.position.z);
   const dir=Math.random()<.5?-1:1;
-  car.position.set(dir>0?-cityLimit:cityLimit,0,road+(dir>0?-5:5));
+  const offset=120+Math.random()*70;
+  const x=THREE.MathUtils.clamp(player.position.x+(Math.random()<.5?-offset:offset),-cityLimit+20,cityLimit-20);
+  car.position.set(x,0,road+(dir>0?-5:5));
   car.rotation.y=dir>0?-Math.PI/2:Math.PI/2;
   car.userData.axis="x";car.userData.dir=dir;
  }
@@ -473,7 +713,240 @@ function spawnTraffic(){
 // ---------- Game state and controls ----------
 let running=false,paused=false,cockpit=false;
 let speed=0,score=0,nitroFuel=100,spawnTimer=0,elapsed=0;
-let signalPhase=0;
+let signalPhase=0,policeMode=false,wantedLevel=0,policeSpawn=0;
+
+const policeCars=[];
+
+// ---------- Badiana region destinations and road-following waypoint ----------
+const destinations=[
+ {name:"Badiana",x:0,z:0,kind:"Home"},
+ {name:"Saga",x:-180,z:-180,kind:"Village"},
+ {name:"Jasso Ran",x:180,z:-180,kind:"Village"},
+ {name:"Kotli Arab Khan",x:-180,z:0,kind:"Village"},
+ {name:"Tappo",x:180,z:0,kind:"Village"},
+ {name:"Koalpur",x:-180,z:180,kind:"Village"},
+ {name:"Badiana Khurd",x:90,z:-90,kind:"Village"},
+ {name:"Mandianwal",x:90,z:0,kind:"Village"},
+ {name:"Inyatpur",x:180,z:-90,kind:"Village"},
+ {name:"Sudharwali",x:90,z:-180,kind:"Village"},
+ {name:"Buttar",x:180,z:180,kind:"Village"},
+ {name:"Bhagowal",x:0,z:-180,kind:"Village"},
+ {name:"Gunna Kalan",x:-90,z:-180,kind:"Village"},
+ {name:"Chawinda",x:180,z:90,kind:"Town"},
+ {name:"Daukay Kalan",x:-90,z:90,kind:"Village"},
+ {name:"Rehmata Bad",x:90,z:90,kind:"Village"},
+ {name:"Bhobhangi",x:-90,z:180,kind:"Village"},
+ {name:"Perochack",x:90,z:180,kind:"Village"},
+ {name:"Lahore",x:820,z:0,kind:"City"}
+];
+// Racing missions use the same named destinations as the regional map.
+const missionOverlay=document.getElementById("missionOverlay");
+const missionSelect=document.getElementById("missionDestination");
+const missionInfo=document.getElementById("missionInfo");
+let activeMission=null;
+let missionTimeLeft=0;
+let missionCooldownMessage="";
+destinations.filter(d=>d.name!=="Badiana").forEach(d=>{
+ const option=document.createElement("option");option.value=d.name;option.textContent=d.name+(d.name==="Lahore"?" • Highway Run":d.kind==="Town"?" • Town Sprint":" • Village Sprint");missionSelect.appendChild(option);
+});
+function missionDistance(d){return Math.hypot(d.x-player.position.x,d.z-player.position.z);}
+function refreshMissionInfo(){
+ const d=destinations.find(x=>x.name===missionSelect.value);if(!d)return;
+ const dist=missionDistance(d);const seconds=Math.min(240,Math.max(55,Math.ceil(dist/7.5+35)));
+ const type=d.name==="Lahore"?"HIGHWAY RUN":d.kind==="Town"?"TOWN SPRINT":"VILLAGE SPRINT";
+ missionInfo.textContent=type+" • "+Math.round(dist)+" m route • Time limit: "+seconds+" sec • Reward: "+(500+Math.round(dist*1.2))+" points";
+}
+missionSelect.addEventListener("change",refreshMissionInfo);
+function openMissions(){refreshMissionInfo();missionOverlay.classList.add("open");}
+document.getElementById("missionButton").addEventListener("click",openMissions);
+document.getElementById("missionClose").addEventListener("click",()=>missionOverlay.classList.remove("open"));
+document.getElementById("missionStart").addEventListener("click",()=>{
+ if(!running){missionInfo.textContent="Press START RACE first, then start a mission.";return;}
+ const target=destinations.find(d=>d.name===missionSelect.value);if(!target)return;
+ const dist=missionDistance(target);missionTimeLeft=Math.min(240,Math.max(55,Math.ceil(dist/7.5+35)));
+ activeMission={target,started:true,reward:500+Math.round(dist*1.2)};
+ setWaypoint(target.name);missionOverlay.classList.remove("open");
+ document.getElementById("missionButton").textContent="MISSION: "+missionTimeLeft+"s";
+ routeHud.textContent="MISSION: REACH "+target.name.toUpperCase()+" • "+missionTimeLeft+"s";
+});
+let activeWaypoint=null;
+const routeGroup=new THREE.Group();scene.add(routeGroup);
+const routeMaterial=new THREE.MeshBasicMaterial({color:0xff2929,transparent:true,opacity:.96,depthTest:true});
+let routeRefreshTimer=0,mapRefreshTimer=0;
+let lastRouteKey="";
+const mapOverlay=document.getElementById("mapOverlay");
+const mapCanvas=document.getElementById("regionMap");
+const mapCtx=mapCanvas.getContext("2d");
+const routeHud=document.getElementById("routeHud");
+const routeStatus=document.getElementById("routeStatus");
+const destinationButtons=document.getElementById("destinationButtons");
+let mapZoom=1;
+const mapZoomLabel=document.getElementById("mapZoomLabel");
+
+function nearestRoadValue(v){
+ let best=roadCenters[0],dist=Infinity;
+ for(const n of roadCenters){const d=Math.abs(v-n);if(d<dist){dist=d;best=n;}}
+ return best;
+}
+function getRoadPath(start,end){
+ const queue=[start],prev=new Map(),key=p=>p.x+","+p.z;
+ prev.set(key(start),null);
+ while(queue.length){
+  const p=queue.shift();
+  if(p.x===end.x&&p.z===end.z)break;
+  const next=[
+   {x:p.x-90,z:p.z},{x:p.x+90,z:p.z},
+   {x:p.x,z:p.z-90},{x:p.x,z:p.z+90}
+  ].filter(n=>roadCenters.includes(n.x)&&roadCenters.includes(n.z));
+  for(const n of next){if(!prev.has(key(n))){prev.set(key(n),p);queue.push(n);}}
+ }
+ const result=[];let cur=end;
+ while(cur&&prev.has(key(cur))){result.push(cur);cur=prev.get(key(cur));}
+ return result.reverse();
+}
+function clearRouteMeshes(){
+ while(routeGroup.children.length){
+  const obj=routeGroup.children[0];
+  routeGroup.remove(obj);
+  if(obj.geometry)obj.geometry.dispose();
+ }
+}
+function routePoints(){
+ if(!activeWaypoint)return [];
+ const nx=nearestRoadValue(player.position.x),nz=nearestRoadValue(player.position.z);
+ // Project the car onto the closest road axis, then join the intersection.
+ const verticalGap=Math.abs(player.position.x-nx),horizontalGap=Math.abs(player.position.z-nz);
+ const approach=verticalGap<=horizontalGap
+  ? [{x:nx,z:player.position.z},{x:nx,z:nz}]
+  : [{x:player.position.x,z:nz},{x:nx,z:nz}];
+ const grid=activeWaypoint.name==="Lahore"
+  ? (player.position.x>=180&&Math.abs(player.position.z)<28
+      ? [{x:820,z:0}]
+      : [...getRoadPath({x:nx,z:nz},{x:180,z:0}),{x:820,z:0}])
+  : getRoadPath({x:nx,z:nz},{x:activeWaypoint.x,z:activeWaypoint.z});
+ return [{x:player.position.x,z:player.position.z},...approach,...grid].filter((p,i,a)=>
+  i===0||Math.hypot(p.x-a[i-1].x,p.z-a[i-1].z)>.5);
+}
+function updateRoute(force=false){
+ if(!activeWaypoint){clearRouteMeshes();lastRouteKey="";return;}
+ const nx=nearestRoadValue(player.position.x),nz=nearestRoadValue(player.position.z);
+ const key=activeWaypoint.name+":"+nx+":"+nz+(activeWaypoint.name==="Lahore"?":"+Math.round(player.position.x/35):"");
+ if(!force&&key===lastRouteKey)return;
+ lastRouteKey=key;clearRouteMeshes();
+ const pts=routePoints();
+ for(let i=0;i<pts.length-1;i++){
+  const a=pts[i],b=pts[i+1],dx=b.x-a.x,dz=b.z-a.z;
+  const length=Math.hypot(dx,dz);
+  if(length<.5)continue;
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(dx)>Math.abs(dz)?length:1.35,.045,Math.abs(dz)>=Math.abs(dx)?length:1.35),routeMaterial);
+  mesh.position.set((a.x+b.x)/2,.105,(a.z+b.z)/2);
+  routeGroup.add(mesh);
+ }
+ routeHud.textContent="WAYPOINT: "+activeWaypoint.name+" • FOLLOW THE RED ROAD";
+ routeStatus.textContent="Route set to "+activeWaypoint.name+". Follow the red line on the road.";
+}
+function setWaypoint(name){
+ activeWaypoint=destinations.find(d=>d.name===name)||null;
+ updateRoute(true);
+ mapOverlay.classList.remove("open");
+ mapOverlay.classList.remove("quick");
+}
+function drawRegionMap(){
+ if(!mapCtx)return;
+ const ctx=mapCtx,w=mapCanvas.width,h=mapCanvas.height;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle="#dce6d1";ctx.fillRect(0,0,w,h);
+ const viewRange=260/mapZoom;
+ const px=x=>(x+viewRange)/(2*viewRange)*w,py=z=>(z+viewRange)/(2*viewRange)*h;
+ mapZoomLabel.textContent=mapZoom<.55?"REGION VIEW • SIALKOT":mapZoom>1.2?"CLOSE VIEW":"LOCAL VIEW";
+ // Main village roads and junctions.
+ ctx.strokeStyle="#737b7b";ctx.lineCap="round";ctx.lineWidth=18;
+ for(const c of roadCenters){ctx.beginPath();ctx.moveTo(px(c),py(-cityLimit));ctx.lineTo(px(c),py(cityLimit));ctx.stroke();
+  ctx.beginPath();ctx.moveTo(px(-cityLimit),py(c));ctx.lineTo(px(cityLimit),py(c));ctx.stroke();}
+ // The finite highway runs east from Badiana to Lahore.
+ ctx.lineWidth=26;ctx.strokeStyle="#4c5558";ctx.beginPath();ctx.moveTo(px(180),py(0));ctx.lineTo(px(850),py(0));ctx.stroke();
+ ctx.lineWidth=2;ctx.strokeStyle="#f4e7bb";ctx.setLineDash([10,9]);ctx.beginPath();ctx.moveTo(px(190),py(0));ctx.lineTo(px(840),py(0));ctx.stroke();ctx.setLineDash([]);
+ ctx.strokeStyle="#f4e7bb";ctx.lineWidth=2;ctx.setLineDash([10,9]);
+ for(const c of roadCenters){ctx.beginPath();ctx.moveTo(px(c),py(-cityLimit));ctx.lineTo(px(c),py(cityLimit));ctx.stroke();
+  ctx.beginPath();ctx.moveTo(px(-cityLimit),py(c));ctx.lineTo(px(cityLimit),py(c));ctx.stroke();}
+ // The finite highway runs east from Badiana to Lahore.
+ ctx.lineWidth=26;ctx.strokeStyle="#4c5558";ctx.beginPath();ctx.moveTo(px(180),py(0));ctx.lineTo(px(850),py(0));ctx.stroke();
+ ctx.lineWidth=2;ctx.strokeStyle="#f4e7bb";ctx.setLineDash([10,9]);ctx.beginPath();ctx.moveTo(px(190),py(0));ctx.lineTo(px(840),py(0));ctx.stroke();ctx.setLineDash([]);
+ ctx.setLineDash([]);
+ // Fields and canal.
+ ctx.fillStyle="#91ad69";ctx.fillRect(0,0,w,h);
+ ctx.fillStyle="#4c9bb4";ctx.fillRect(px(-255)-5,0,10,h);
+ // Region label appears when zoomed out; Badiana is identified as part of Sialkot.
+ if(mapZoom<.55){
+  ctx.fillStyle="#25384a";ctx.font="bold 24px Arial";ctx.fillText("SIALKOT",w-150,34);
+  ctx.font="bold 13px Arial";ctx.fillText("BADIANA • SIALKOT",px(0)+8,py(0)-13);
+ }
+ // Active route, following road intersections.
+ if(activeWaypoint){
+  const pts=routePoints();ctx.strokeStyle="#ed2525";ctx.lineWidth=5;ctx.lineJoin="round";ctx.lineCap="round";
+  ctx.beginPath();pts.forEach((p,i)=>{if(i===0)ctx.moveTo(px(p.x),py(p.z));else ctx.lineTo(px(p.x),py(p.z));});ctx.stroke();
+ }
+ // Destination labels and pins.
+ destinations.forEach(d=>{
+  const x=px(d.x),y=py(d.z);
+  ctx.fillStyle=d.name==="Badiana"?"#1269d3":"#e34a35";
+  ctx.beginPath();ctx.arc(x,y,d.name==="Badiana"?7:5,0,Math.PI*2);ctx.fill();
+  ctx.font="bold 12px Arial";ctx.fillStyle="#17232b";ctx.fillText(d.name,x+7,y-7);
+ });
+ // Lahore is shown at the end of the highway, when within the current map view.
+ if(px(820)>0&&px(820)<w){
+  ctx.fillStyle="#263746";ctx.font="bold 14px Arial";ctx.fillText("LAHORE",px(820)-42,py(0)-18);
+ }
+ // Player position.
+ ctx.fillStyle="#075fe5";ctx.strokeStyle="#fff";ctx.lineWidth=2;
+ ctx.beginPath();ctx.arc(px(player.position.x),py(player.position.z),8,0,Math.PI*2);ctx.fill();ctx.stroke();
+ ctx.font="bold 13px Arial";ctx.fillStyle="#075fe5";ctx.fillText("YOU",px(player.position.x)+10,py(player.position.z)+15);
+}
+destinations.forEach(d=>{
+ const b=document.createElement("button");b.className="destinationButton";
+ b.textContent=(d.name==="Badiana"?"⌂ ":"") + d.name;
+ b.addEventListener("click",()=>setWaypoint(d.name));
+ destinationButtons.appendChild(b);
+});
+function openMap(quick=false){
+ mapOverlay.classList.add("open");
+ mapOverlay.classList.toggle("quick",quick);
+ document.getElementById("mapHeading").textContent=quick?"SET A WAYPOINT":"BADIANA REGION MAP";
+ drawRegionMap();
+}
+document.getElementById("zoomInButton").addEventListener("click",()=>{
+ mapZoom=Math.min(1.6,mapZoom+.15);drawRegionMap();
+});
+document.getElementById("zoomOutButton").addEventListener("click",()=>{
+ mapZoom=Math.max(.25,mapZoom-.15);drawRegionMap();
+});
+document.getElementById("mapButton").addEventListener("click",()=>openMap(false));
+document.getElementById("waypointButton").addEventListener("click",()=>openMap(true));
+document.getElementById("closeMapButton").addEventListener("click",()=>mapOverlay.classList.remove("open"));
+document.getElementById("clearWaypointButton").addEventListener("click",()=>{
+ activeWaypoint=null;updateRoute(true);routeHud.textContent="NO WAYPOINT SET";
+ routeStatus.textContent="Waypoint cleared.";
+ drawRegionMap();
+});
+mapCanvas.addEventListener("click",e=>{
+ const rect=mapCanvas.getBoundingClientRect();
+ const x=(e.clientX-rect.left)/rect.width*mapCanvas.width;
+ const y=(e.clientY-rect.top)/rect.height*mapCanvas.height;
+ const viewRange=260/mapZoom;
+ const wx=x/mapCanvas.width*(2*viewRange)-viewRange,wz=y/mapCanvas.height*(2*viewRange)-viewRange;
+ let nearest=null,best=Infinity;
+ destinations.forEach(d=>{const dist=Math.hypot(d.x-wx,d.z-wz);if(dist<best){best=dist;nearest=d;}});
+ if(nearest&&best<48)setWaypoint(nearest.name);
+});
+
+function spawnPoliceCar(){
+ const c=createCar(0xeeeeee,false);c.scale.setScalar(.9);
+ c.position.set(player.position.x+((Math.random()-.5)*16),0,player.position.z+28+Math.random()*10);
+ c.userData.police=true;c.userData.speed=0;
+ const red=new THREE.Mesh(new THREE.BoxGeometry(.38,.13,.22),new THREE.MeshBasicMaterial({color:0xff2222}));
+ const blue=new THREE.Mesh(new THREE.BoxGeometry(.38,.13,.22),new THREE.MeshBasicMaterial({color:0x2277ff}));
+ red.position.set(-.3,1.82,0);blue.position.set(.3,1.82,0);c.add(red,blue);
+ c.userData.beacons=[red,blue];scene.add(c);policeCars.push(c);
+}
 const keys={left:false,right:false,gas:false,handbrake:false,reverse:false,nitro:false};
 const speedDisplay=document.getElementById("speed");
 const scoreDisplay=document.getElementById("score");
@@ -492,6 +965,62 @@ window.addEventListener("keyup",e=>{const k=keyMap[e.code]||keyMap[e.key];if(k)k
 document.getElementById("cameraButton").addEventListener("click",()=>{
  cockpit=!cockpit;document.getElementById("cameraButton").textContent=cockpit?"CAMERA: INSIDE":"CAMERA: 3RD";
 });
+document.getElementById("paintPicker").addEventListener("input",e=>applyPaint(e.target.value));
+function applyRimColour(value){
+ const c=new THREE.Color(value);player.userData.rimMaterial.color.copy(c);
+ document.getElementById("rimPicker").value=value;document.getElementById("garageRim").value=value;
+}
+document.getElementById("rimPicker").addEventListener("input",e=>applyRimColour(e.target.value));
+let spoilerVisible=true;
+document.getElementById("spoilerButton").addEventListener("click",()=>{
+ spoilerVisible=!spoilerVisible;
+ player.userData.spoilerParts.forEach(o=>o.visible=spoilerVisible);
+ document.getElementById("spoilerButton").textContent="SPOILER: "+(spoilerVisible?"ON":"OFF");
+});
+// Dedicated in-game garage upgrade: paint, alloy colour, spoiler and sport body kit.
+const garageOverlay=document.getElementById("garageOverlay");
+const garagePaint=document.getElementById("garagePaint"),garageRim=document.getElementById("garageRim");
+function applyPaint(value){player.userData.paintMaterial.color.set(value);document.getElementById("paintPicker").value=value;garagePaint.value=value;}
+garagePaint.addEventListener("input",e=>applyPaint(e.target.value));
+garageRim.addEventListener("input",e=>applyRimColour(e.target.value));
+document.getElementById("garageSpoiler").addEventListener("change",e=>{
+ spoilerVisible=e.target.value==="on";player.userData.spoilerParts.forEach(o=>o.visible=spoilerVisible);
+ document.getElementById("spoilerButton").textContent="SPOILER: "+(spoilerVisible?"ON":"OFF");
+});
+document.getElementById("garageKit").addEventListener("change",e=>sportKit.visible=e.target.value==="on");
+let garageWasPaused=false;
+document.getElementById("garageButton").addEventListener("click",()=>{
+ garageWasPaused=paused;
+ if(running)paused=true;
+ garageOverlay.classList.add("open");
+});
+document.getElementById("garageClose").addEventListener("click",()=>{
+ garageOverlay.classList.remove("open");
+ if(running&&!garageWasPaused)paused=false;
+});
+function addSwatches(containerId,values,callback){
+ const root=document.getElementById(containerId);
+ values.forEach(colour=>{const b=document.createElement("button");b.className="swatch";b.style.background=colour;b.title=colour;b.addEventListener("click",()=>callback(colour));root.appendChild(b);});
+}
+addSwatches("paintSwatches",["#c20b2d","#111820","#f3f3ed","#1764bd","#f2a900","#16845b","#7136a8","#d86b35"],applyPaint);
+addSwatches("rimSwatches",["#c4cbd0","#111111","#d8ad45","#b52b26","#ffffff","#4b8fae"],applyRimColour);
+const weatherOverlay=document.getElementById("weatherOverlay");
+document.getElementById("weatherButton").addEventListener("click",()=>weatherOverlay.classList.add("open"));
+document.getElementById("weatherClose").addEventListener("click",()=>weatherOverlay.classList.remove("open"));
+document.querySelectorAll("[data-weather]").forEach(button=>button.addEventListener("click",()=>{
+ setWeather(button.dataset.weather);weatherOverlay.classList.remove("open");
+}));
+document.getElementById("timeButton").addEventListener("click",()=>{
+ timeMode=timeMode==="auto"?"day":timeMode==="day"?"night":"auto";
+ document.getElementById("timeButton").textContent="TIME: "+timeMode.toUpperCase();
+ if(timeMode==="day")setWorldTime(.50);else if(timeMode==="night")setWorldTime(0);
+});
+document.getElementById("policeButton").addEventListener("click",()=>{
+ policeMode=!policeMode;
+ document.getElementById("policeButton").textContent="POLICE: "+(policeMode?"ON":"OFF");
+ if(policeMode)wantedLevel=Math.max(1,wantedLevel);
+ else {wantedLevel=0;policeCars.forEach(c=>scene.remove(c));policeCars.length=0;}
+});
 document.getElementById("pauseButton").addEventListener("click",()=>{
  if(!running&&!paused)return;paused=!paused;document.getElementById("pauseButton").textContent=paused?"RESUME":"PAUSE";
 });
@@ -503,20 +1032,33 @@ document.getElementById("start").addEventListener("click",()=>{
  requestLandscapeMode();
  document.body.classList.add("game-running");
  traffic.forEach(c=>scene.remove(c));traffic.length=0;
+ policeCars.forEach(c=>scene.remove(c));policeCars.length=0;policeMode=false;wantedLevel=0;document.getElementById("policeButton").textContent="POLICE: OFF";
  player.position.set(0,0,35);player.rotation.set(0,0,0);
- speed=0;score=0;nitroFuel=100;spawnTimer=0;elapsed=0;
+ speed=0;score=0;nitroFuel=100;spawnTimer=0;elapsed=0;activeMission=null;missionTimeLeft=0;document.getElementById("missionButton").textContent="MISSIONS";
  cockpit=false;paused=false;running=true;
  Object.keys(keys).forEach(k=>keys[k]=false);
  document.getElementById("cameraButton").textContent="CAMERA: 3RD";
  document.getElementById("pauseButton").textContent="PAUSE";
- document.getElementById("title").textContent="SUPRA STREET RACING";
- document.getElementById("description").innerHTML="Explore the city and turn at intersections. Follow traffic lights and watch for pedestrians.";
+ document.getElementById("title").textContent="BADIANA STREET RACING";
+ document.getElementById("description").innerHTML="Explore Badiana, nearby villages and the connected highway to Lahore. Follow traffic signals and use map zoom to switch between local and Sialkot region views.";
  document.getElementById("start").textContent="START RACE";
  overlay.classList.add("hidden");
 });
 
 // ---------- Camera follows car heading ----------
 const cameraDesired=new THREE.Vector3(),lookPoint=new THREE.Vector3();
+const cockpitInterior=new THREE.Group();camera.add(cockpitInterior);
+const dashMat=new THREE.MeshStandardMaterial({color:0x171b20,roughness:.72});
+const dashTop=new THREE.Mesh(new THREE.BoxGeometry(2.05,.24,.48),dashMat);dashTop.position.set(0,-.62,-.92);cockpitInterior.add(dashTop);
+const dashFront=new THREE.Mesh(new THREE.BoxGeometry(1.95,.32,.16),dashMat);dashFront.position.set(0,-.82,-.70);cockpitInterior.add(dashFront);
+const wheelRing=new THREE.Mesh(new THREE.TorusGeometry(.29,.045,8,28),new THREE.MeshStandardMaterial({color:0x090b0e,metalness:.25,roughness:.55}));
+wheelRing.position.set(-.48,-.57,-.58);cockpitInterior.add(wheelRing);
+const wheelHub=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.09,12),mat.rim);wheelHub.rotation.x=Math.PI/2;wheelHub.position.set(-.48,-.57,-.58);cockpitInterior.add(wheelHub);
+const gauge=new THREE.Mesh(new THREE.BoxGeometry(.48,.22,.035),new THREE.MeshBasicMaterial({color:0x38a9d8}));gauge.position.set(.12,-.58,-.67);cockpitInterior.add(gauge);
+for(const x of [-.96,.96]){
+ const pillar=new THREE.Mesh(new THREE.BoxGeometry(.10,.95,.12),dashMat);pillar.position.set(x,.02,-1.02);pillar.rotation.z=x<0?-.16:.16;cockpitInterior.add(pillar);
+}
+cockpitInterior.visible=false;
 function updateCamera(){
  const yaw=player.rotation.y;
  const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
@@ -524,11 +1066,13 @@ function updateCamera(){
   camera.position.set(player.position.x+forward.x*.35,1.55,player.position.z+forward.z*.35);
   lookPoint.set(player.position.x+forward.x*18,1.45,player.position.z+forward.z*18);
   camera.lookAt(lookPoint);
+  cockpitInterior.visible=true;
  }else{
   cameraDesired.set(player.position.x-forward.x*11.5,6.2,player.position.z-forward.z*11.5);
   camera.position.lerp(cameraDesired,.12);
   lookPoint.set(player.position.x+forward.x*11,1.0,player.position.z+forward.z*11);
   camera.lookAt(lookPoint);
+  cockpitInterior.visible=false;
  }
  player.visible=!cockpit;
 }
@@ -560,11 +1104,26 @@ function updateSignals(dt){
 }
 
 // ---------- Main loop ----------
+setWorldTime(dayClock);
 const clock=new THREE.Clock();
 function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),.04);
  if(running&&!paused){
+  if(activeMission){
+   missionTimeLeft-=dt;
+   const remaining=Math.max(0,Math.ceil(missionTimeLeft));
+   document.getElementById("missionButton").textContent="MISSION: "+remaining+"s";
+   routeHud.textContent="RACE TO "+activeMission.target.name.toUpperCase()+" • "+remaining+"s";
+   if(missionDistance(activeMission.target)<19){
+    score+=activeMission.reward;routeHud.textContent="MISSION COMPLETE: +"+activeMission.reward+" POINTS";
+    document.getElementById("missionButton").textContent="MISSIONS ✓";activeMission=null;
+    activeWaypoint=null;updateRoute(true);
+   }else if(missionTimeLeft<=0){
+    routeHud.textContent="MISSION FAILED • TIME UP";document.getElementById("missionButton").textContent="MISSIONS";
+    activeMission=null;activeWaypoint=null;updateRoute(true);
+   }
+  }
   // Throttle, reverse and braking.
   if(keys.gas){if(speed<0)speed=Math.min(0,speed+65*dt);else speed+=31*dt;}
   else if(keys.reverse){if(speed>0)speed=Math.max(0,speed-65*dt);else speed-=20*dt;}
@@ -588,6 +1147,9 @@ function animate(){
   const yaw=player.rotation.y;
   const forwardX=-Math.sin(yaw),forwardZ=-Math.cos(yaw);
   const distance=speed*dt*.115;
+  const zoneHint=player.position.x>140?"EASTERN VILLAGES":player.position.x<-140?"WESTERN FARMS":player.position.z<-140?"NORTHERN VILLAGES":player.position.z>140?"SOUTHERN FARMS":"BADIANA";
+  const hintElement=document.getElementById("hint");
+  if(hintElement)hintElement.textContent=zoneHint+" • WAYPOINT: RED ROUTE • Drift HB • Nitro N";
   const driftAmount=driftRequested?Math.min(1,Math.abs(speed)/75)*steerInput*.72:0;
   player.position.x+=forwardX*distance+Math.cos(yaw)*distance*driftAmount;
   player.position.z+=forwardZ*distance-Math.sin(yaw)*distance*driftAmount;
@@ -629,9 +1191,22 @@ function animate(){
 
   // Traffic moves along its own road direction, not with the scenery.
   spawnTimer+=dt;
-  if(spawnTimer>3.2&&traffic.length<10){spawnTraffic();spawnTimer=0;}
+  if(spawnTimer>2.0&&traffic.length<20){spawnTraffic();spawnTimer=0;}
   for(let i=traffic.length-1;i>=0;i--){
-   const c=traffic[i],step=c.userData.trafficSpeed*dt*.115*c.userData.dir;
+   const c=traffic[i];
+   const phase=elapsed%18;
+   const nsGreen=phase<8,ewGreen=phase>=9&&phase<17;
+   const axisGreen=c.userData.axis==="z"?nsGreen:ewGreen;
+   const coordinate=c.userData.axis==="z"?c.position.z:c.position.x;
+   const movementSign=c.userData.axis==="z"?-c.userData.dir:c.userData.dir;
+   let nearestAhead=null,nearestDistance=Infinity;
+   for(const junction of roadCenters){
+    const distance=(junction-coordinate)*movementSign;
+    if(distance>0&&distance<nearestDistance){nearestDistance=distance;nearestAhead=junction;}
+   }
+   const approaching=nearestAhead!==null&&nearestDistance<20;
+   const shouldStop=approaching&&!axisGreen;
+   const step=(shouldStop?0:c.userData.trafficSpeed)*dt*.115*c.userData.dir;
    if(c.userData.axis==="z")c.position.z-=step;
    else c.position.x+=step;
    c.userData.wheels.forEach(w=>w.rotation.x-=c.userData.trafficSpeed*dt*.06);
@@ -652,20 +1227,48 @@ function animate(){
    }
   });
 
+  if(timeMode==="auto"){dayClock=(dayClock+dt/240)%1;setWorldTime(dayClock);}
+  if(policeMode){
+   wantedLevel=1;
+   policeSpawn+=dt;
+   if(policeSpawn>7&&policeCars.length<2){spawnPoliceCar();policeSpawn=0;}
+   policeCars.forEach((c,i)=>{
+    const dx=player.position.x-c.position.x,dz=player.position.z-c.position.z;
+    const target=Math.atan2(-dx,-dz);
+    let diff=((target-c.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
+    c.rotation.y+=THREE.MathUtils.clamp(diff,-1.7*dt,1.7*dt);
+    c.userData.speed=THREE.MathUtils.lerp(c.userData.speed,Math.min(27,Math.sqrt(dx*dx+dz*dz)*.20+10),dt*.65);
+    c.position.x+=-Math.sin(c.rotation.y)*c.userData.speed*dt*.115;
+    c.position.z+=-Math.cos(c.rotation.y)*c.userData.speed*dt*.115;
+    c.userData.beacons.forEach((b,j)=>b.visible=Math.sin(elapsed*12+j*Math.PI)>0);
+   });
+  }
   updateSignals(dt);
   checkCollision();
   score+=Math.abs(speed)*dt*.22;
   speedDisplay.textContent=speed<-.5?"R "+Math.floor(Math.abs(speed)):Math.floor(speed);
   scoreDisplay.textContent=String(Math.floor(score)).padStart(5,"0");
  }
+ updateWeather(dt);
  updateCamera();
+ if(activeWaypoint){
+  routeRefreshTimer+=dt;
+  if(routeRefreshTimer>.65){updateRoute();routeRefreshTimer=0;}
+  if(Math.hypot(player.position.x-activeWaypoint.x,player.position.z-activeWaypoint.z)<7){
+   routeHud.textContent="ARRIVED: "+activeWaypoint.name;
+  }
+ }
+ if(mapOverlay.classList.contains("open")){
+  mapRefreshTimer+=dt;
+  if(mapRefreshTimer>.25){drawRegionMap();mapRefreshTimer=0;}
+ }
  renderer.render(scene,camera);
 }
 animate();
 
 window.addEventListener("resize",()=>{
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.0));
+ renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));
 });
 </script>
 </body>
